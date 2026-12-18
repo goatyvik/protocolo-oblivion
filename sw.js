@@ -1,7 +1,7 @@
 // Service worker: deixa a ficha funcionar offline (rede primeiro, cache como reserva).
-const CACHE = 'oblivion-v1';
+const CACHE = 'oblivion-v2';
 const ASSETS = ['./', 'index.html', 'css/style.css', 'js/app.js', 'manifest.webmanifest',
-  'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png',
+  'icons/avatar.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/optima.ttf', 'fonts/optima-bold.ttf', 'fonts/optima-unicode.ttf'];
 
 self.addEventListener('install', e => {

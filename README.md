@@ -8,7 +8,9 @@ Site estático (HTML + CSS + JS puro, sem build). As fichas ficam salvas no `loc
 3. Acesse `https://SEU-USUARIO.github.io/NOME-DO-REPO/`.
 
 ## Uso
-- **☰** (barra superior): lista de fichas — abrir, criar, duplicar, exportar, excluir, importar.
+- **☰** (barra superior): lista de fichas — abrir, criar (**Personagem** ou **Ameaça**), duplicar, exportar, excluir, importar.
+- **Ficha de ameaça**: Registro de Ameaça com seções 01 Identificação, 02 Atributos, 03 Barra de vida, 04 Perícias, 05 Habilidades, 06 Equipamentos e 07 Registros da Oblivius Veritas (4ª aba, ícone de olho). O nº da ameaça é automático e editável no modo de edição.
+- **PV** não tem limite máximo (toque no número para digitar).
 - **Modo de edição / jogo**: edição libera estrutura (atributos, treino, bônus, PV/SAN máximos, descrição, editar/excluir cards).
 - **Atributos**: digite o resultado do d12 direto no quadrado (modo de edição).
 - **Perícias**: toque na linha para rolar (dado de treino + atributo + bônus). No modo de edição, toque no dado para trocar o treino (d4/d8/d10/d12).
