@@ -170,10 +170,12 @@ const I = {
   arrowUp: svg(`<path d="M7 17L17 7M9 7h8v8" ${stroke} stroke-width="2.4"/>`),
   arrowDown: svg(`<path d="M7 7l10 10M17 9v8H9" ${stroke} stroke-width="2.4"/>`),
   eye: svg(`<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" ${stroke} stroke-width="1.8"/><circle cx="12" cy="12" r="3" ${stroke} stroke-width="1.8"/>`),
-  heart: svg(`<path d="M12 21.5C6 17.2 2.5 13.4 2.5 9.3A5 5 0 0 1 12 6.8a5 5 0 0 1 9.5 2.5c0 4.100-3.500 7.900-9.500 12.200z" fill="currentColor"/><path d="M12 7v6m-3-3.500 3 2 3-3M9 14l3 2.500" fill="none" stroke="#b02a12" stroke-width="1.2" stroke-linecap="round"/>`),
-  brain: svg(`<path d="M10.500 3.500a3 3 0 0 0-5 1.800 3.300 3.300 0 0 0-2 3.500 3.400 3.400 0 0 0 .800 4.700 3.200 3.200 0 0 0 2.400 5 3.100 3.100 0 0 0 3.800 1.800zM13.500 3.500a3 3 0 0 1 5 1.800 3.300 3.300 0 0 1 2 3.500 3.400 3.400 0 0 1-.800 4.700 3.200 3.200 0 0 1-2.400 5 3.100 3.100 0 0 1-3.800 1.800z" fill="currentColor"/><path d="M10 8c-1.500 0-2.500 1-2.500 2.500M14 8c1.500 0 2.500 1 2.500 2.500M9.500 14c1 0 1.800.600 2 1.500M14.500 14c-1 0-1.800.600-2 1.500" fill="none" stroke="#b02a12" stroke-width="1.100" stroke-linecap="round"/>`),
+  heart: svg(`<path d="M12 21.5C6 17.2 2.5 13.4 2.5 9.3A5 5 0 0 1 12 6.8a5 5 0 0 1 9.5 2.5c0 4.100-3.500 7.900-9.500 12.200z" fill="currentColor"/><path d="M12 7v6m-3-3.500 3 2 3-3M9 14l3 2.500" fill="none" stroke="#c2171d" stroke-width="1.2" stroke-linecap="round"/>`),
+  brain: svg(`<path d="M10.500 3.500a3 3 0 0 0-5 1.800 3.300 3.300 0 0 0-2 3.500 3.400 3.400 0 0 0 .800 4.700 3.200 3.200 0 0 0 2.400 5 3.100 3.100 0 0 0 3.800 1.800zM13.500 3.500a3 3 0 0 1 5 1.800 3.300 3.300 0 0 1 2 3.500 3.400 3.400 0 0 1-.800 4.700 3.200 3.200 0 0 1-2.400 5 3.100 3.100 0 0 1-3.800 1.800z" fill="currentColor"/><path d="M10 8c-1.500 0-2.500 1-2.500 2.500M14 8c1.500 0 2.500 1 2.500 2.500M9.500 14c1 0 1.800.600 2 1.500M14.500 14c-1 0-1.800.600-2 1.500" fill="none" stroke="#c2171d" stroke-width="1.100" stroke-linecap="round"/>`),
   person: svg(`<circle cx="24" cy="15" r="9" fill="currentColor"/><path d="M6 43c0-10 8-16 18-16s18 6 18 16c0 2-1.500 3-3 3H9c-1.500 0-3-1-3-3z" fill="currentColor"/>`, '0 0 48 48'),
   dice: svg(`<path d="M5 40L17 18l12 22z" fill="currentColor"/><rect x="24" y="6" width="15" height="15" rx="2.500" transform="rotate(28 31.500 13.500)" fill="currentColor"/><rect x="29" y="27" width="13" height="13" rx="2.500" transform="rotate(14 35.500 33.500)" fill="currentColor"/>`, '0 0 48 48'),
+  doc: svg(`<path fill-rule="evenodd" fill="currentColor" d="M9 4h21l10 10v30H9zM15 17h8v3h-8zM15 25h18v3H15zM15 32h18v3H15z"/>`, '0 0 48 48'),
+  eyeF: svg(`<path fill-rule="evenodd" fill="currentColor" d="M2 24C7 14 14 9 24 9s17 5 22 15c-5 10-12 15-22 15S7 34 2 24zM24 15a9 9 0 1 0 0 18 9 9 0 1 0 0-18z"/><circle cx="24" cy="24" r="4.500" fill="currentColor"/>`, '0 0 48 48'),
   hand: svg(`<g fill="currentColor"><rect x="9" y="14" width="6" height="20" rx="3" transform="rotate(-24 12 34)"/><rect x="16.500" y="6" width="6" height="26" rx="3" transform="rotate(-9 19.500 32)"/><rect x="24.500" y="5" width="6" height="27" rx="3" transform="rotate(3 27.500 32)"/><rect x="32.500" y="8" width="6" height="25" rx="3" transform="rotate(15 35.500 33)"/><path d="M7 33c-1.500 4 1 10 6 12 5 2 11 2 15 0 5-2 8-7 8-12-4-1-8 2-12 3-3 .500-5-1-7-3-3-3-8-3-10 0z"/></g>`, '0 0 48 48'),
 };
 const dieSVG = sides => {
@@ -184,33 +186,35 @@ const dieSVG = sides => {
     12: '<polygon points="50,4 96,38 79,93 21,93 4,38" />',
   };
   const y = sides === 4 ? 74 : 56;
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--die)" stroke="#8a4a3c" stroke-width="3" stroke-linejoin="round">${shapes[sides]}</g><text x="50" y="${y}" text-anchor="middle" font-size="${sides >= 10 ? 34 : 38}" font-weight="700" fill="var(--die-ink)" font-family="Optima,sans-serif">${sides}</text></svg>`;
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="var(--die)" stroke="#5a0b0f" stroke-width="3" stroke-linejoin="round">${shapes[sides]}</g><text x="50" y="${y}" text-anchor="middle" font-size="${sides >= 10 ? 34 : 38}" font-weight="700" fill="var(--die-ink)" font-family="Optima,sans-serif">${sides}</text></svg>`;
 };
 
-function spiralSVG() {
-  const pts = [];
-  for (let t = 0; t <= 6.5 * Math.PI; t += 0.15) {
-    const r = 4 + t * 4.4;
-    pts.push((100 + r * Math.cos(t)).toFixed(1) + ',' + (100 + r * Math.sin(t)).toFixed(1));
-  }
-  return `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><radialGradient id='g' cx='50%' cy='40%' r='70%'><stop offset='0' stop-color='#3a3f8a'/><stop offset='1' stop-color='#0d1030'/></radialGradient></defs><rect width='200' height='200' fill='url(#g)'/><polyline points='${pts.join(' ')}' fill='none' stroke='#efe9dc' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/></svg>`;
-}
-const AVATAR = 'data:image/svg+xml;utf8,' + encodeURIComponent(spiralSVG());
+const AVATAR = 'icons/avatar.png';
 
 /* =====================================================================
    DADOS
    ===================================================================== */
-function blankSheet() {
+function blankSheet(kind = 'jogador') {
   const skills = {};
   SKILLS.forEach(k => skills[k.id] = { die: 4, mod: 0 });
-  return {
-    id: uid(), name: 'Novo Agente', occupation: '', desc: '', avatar: null,
+  const s = {
+    id: uid(), kind, name: kind === 'ameaca' ? '' : 'Novo Agente', occupation: '', desc: '', avatar: null,
     pa: START.pa,
     attrs: { corpo: START.attr, intelecto: START.attr, instinto: START.attr },
-    pv: START.pv, pvMax: START.pv, san: START.san, sanMax: START.san,
+    pv: START.pv, san: START.san, sanMax: START.san,   // PV não tem máximo
     skills, abilities: [], weapons: [], items: [], tabs: [], history: [],
   };
+  if (kind === 'ameaca') {
+    Object.assign(s, { num: 1, codename: '', category: '', threat: '', description: '', behavior: '',
+      rec: { pistas: '', padroes: '', ocultas: '', condicoes: '', obs: '' } });
+  }
+  return s;
 }
+const THREAT_FIELDS = ['name', 'codename', 'category', 'threat', 'description', 'behavior'];
+const REC_KEYS = ['pistas', 'padroes', 'ocultas', 'condicoes', 'obs'];
+const pad4 = n => String(n).padStart(4, '0');
+const pfx = (s, n) => (s.kind === 'ameaca' ? n + ' — ' : '');
+const nextThreatNum = () => Math.max(0, ...Object.values(db.sheets).filter(x => x.kind === 'ameaca').map(x => x.num || 0)) + 1;
 function syncFixed(s) {
   s.abilities = s.abilities.filter(a => !a.fixed);
   const d = DESCS[s.desc];
@@ -218,14 +222,21 @@ function syncFixed(s) {
 }
 function normalizeSheet(r) {
   r = r && typeof r === 'object' ? r : {};
-  const s = blankSheet();
+  const kind = r.kind === 'ameaca' ? 'ameaca' : 'jogador';
+  const s = blankSheet(kind);
   s.name = str(r.name, s.name, 60) || s.name;
   s.occupation = str(r.occupation, '', 60);
-  s.desc = DESCS[r.desc] ? r.desc : '';
+  s.desc = kind === 'jogador' && DESCS[r.desc] ? r.desc : '';
+  if (kind === 'ameaca') {
+    s.num = int(r.num, 1, 1, 9999);
+    ['codename', 'category', 'threat'].forEach(k => s[k] = str(r[k], '', 80));
+    ['description', 'behavior'].forEach(k => s[k] = str(r[k], '', 5000));
+    REC_KEYS.forEach(k => s.rec[k] = str(r.rec && r.rec[k], '', 5000));
+  }
   s.avatar = typeof r.avatar === 'string' && /^data:image\/(png|jpe?g|webp|gif|svg\+xml)/.test(r.avatar) ? r.avatar : null;
   s.pa = int(r.pa, s.pa, 0, 999);
   ATTRS.forEach(a => s.attrs[a.id] = int(r.attrs && r.attrs[a.id], START.attr, 0, 30));
-  s.pvMax = int(r.pvMax, START.pv, 1, 999); s.pv = int(r.pv, s.pvMax, 0, s.pvMax);
+  s.pv = int(r.pv, START.pv, 0, 999999);
   s.sanMax = int(r.sanMax, START.san, 1, 999); s.san = int(r.san, s.sanMax, 0, s.sanMax);
   SKILLS.forEach(k => {
     const x = r.skills && r.skills[k.id];
@@ -278,7 +289,7 @@ const cur = () => db.sheets[db.current];
 
 let ui = { edit: true, page: 'ficha', tab: 'habilidades', sort: 'nome', dir: 1, group: false };
 try { Object.assign(ui, JSON.parse(localStorage.getItem(UI_KEY) || '{}')); } catch (e) { /* ignora */ }
-if (!['ficha', 'pericias', 'itens'].includes(ui.page)) ui.page = 'ficha';
+if (!['ficha', 'pericias', 'itens', 'registros'].includes(ui.page)) ui.page = 'ficha';
 const saveUI = () => { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) { /* ignora */ } };
 save();
 
@@ -292,20 +303,35 @@ function render() {
   const s = cur();
   document.body.classList.toggle('editing', ui.edit);
   $('#modeLabel').textContent = ui.edit ? 'Modo de edição' : 'Modo de jogo';
-  [['navFicha', 'ficha', I.person], ['navPericias', 'pericias', I.dice], ['navItens', 'itens', I.hand]].forEach(([id, p, ic]) => {
-    const b = $('#' + id); b.innerHTML = ic; b.classList.toggle('on', ui.page === p);
-    b.setAttribute('aria-current', ui.page === p ? 'page' : 'false');
-  });
+  const threat = s.kind === 'ameaca';
+  const pages = threat
+    ? [['ficha', I.doc, 'Registro'], ['pericias', I.dice, 'Perícias'], ['itens', I.hand, 'Habilidades e equipamentos'], ['registros', I.eyeF, 'Registros da Oblivius Veritas']]
+    : [['ficha', I.person, 'Ficha'], ['pericias', I.dice, 'Perícias'], ['itens', I.hand, 'Habilidades e equipamentos']];
+  if (!pages.some(p => p[0] === ui.page)) ui.page = 'ficha';
+  $('#bottomnav').innerHTML = pages.map(([id, ic, label]) =>
+    `<button data-action="goto" data-page="${id}" aria-label="${label}" class="${ui.page === id ? 'on' : ''}" aria-current="${ui.page === id ? 'page' : 'false'}">${ic}</button>`).join('');
   const y = window.scrollY;
-  view.innerHTML = ui.page === 'ficha' ? renderFicha(s) : ui.page === 'pericias' ? renderSkills(s) : renderItems(s);
+  view.innerHTML = ui.page === 'ficha' ? (threat ? renderThreat(s) : renderFicha(s)) : ui.page === 'pericias' ? renderSkills(s) : ui.page === 'registros' ? renderRecords(s) : renderItems(s);
+  autosizeAll();
   window.scrollTo(0, lastPage === ui.page ? y : 0);
   lastPage = ui.page;
-  document.title = `${s.name} — Protocolo: Oblivion`;
+  document.title = `${s.name || (threat ? 'Ameaça Nº ' + pad4(s.num) : 'Ficha')} — Protocolo: Oblivion`;
 }
 
-function renderFicha(s) {
-  const d = DESCS[s.desc];
-  const attrs = ATTRS.map(a => `
+function vitalHTML(s, k, label, icon, max) {
+  return `
+    <div class="vital">
+      <div class="vital-ico"><div>${icon}</div></div>
+      <div class="vital-bar"><div class="vital-in" style="--p:${(max ? Math.round((s[k] / s[max]) * 100) : 100)}%">
+        <button class="arrow" data-action="vital" data-k="${k}" data-d="-1" aria-label="Diminuir ${label}">${I.chevL}</button>
+        <button class="vital-val" data-action="vital-edit" data-k="${k}"><small>${label}</small>${s[k]}${max ? '/' + s[max] : ''}</button>
+        <button class="arrow" data-action="vital" data-k="${k}" data-d="1" aria-label="Aumentar ${label}">${I.chevR}</button>
+      </div></div>
+    </div>`;
+}
+
+function attrsHTML(s) {
+  return ATTRS.map(a => `
     <div class="attr">
       <div class="a-name">${a.name}</div>
       <div class="a-val"><input class="a-input" type="number" inputmode="numeric" min="0" max="30" value="${s.attrs[a.id]}" data-input="attr" data-k="${a.id}" ${ui.edit ? '' : 'readonly'} aria-label="${a.name} (resultado do d12)"></div>
@@ -314,15 +340,12 @@ function renderFicha(s) {
         <button data-action="attr" data-k="${a.id}" data-d="1" aria-label="Aumentar ${a.name}">+</button>
       </div>
     </div>`).join('');
-  const vital = (k, label, icon, max) => `
-    <div class="vital">
-      <div class="vital-ico"><div>${icon}</div></div>
-      <div class="vital-bar"><div class="vital-in" style="--p:${Math.round((s[k] / s[max]) * 100)}%">
-        <button class="arrow" data-action="vital" data-k="${k}" data-d="-1" aria-label="Diminuir ${label}">${I.chevL}</button>
-        <button class="vital-val" data-action="vital-edit" data-k="${k}"><small>${label}</small>${s[k]}/${s[max]}</button>
-        <button class="arrow" data-action="vital" data-k="${k}" data-d="1" aria-label="Aumentar ${label}">${I.chevR}</button>
-      </div></div>
-    </div>`;
+}
+
+function renderFicha(s) {
+  const d = DESCS[s.desc];
+  const attrs = attrsHTML(s);
+  const vital = (k, label, icon, max) => vitalHTML(s, k, label, icon, max);
   return `
   <section class="card profile">
     <button class="avatar" data-action="avatar" aria-label="Alterar imagem do personagem"><img src="${esc(s.avatar || AVATAR)}" alt=""><span class="cam">${I.cam}</span></button>
@@ -351,8 +374,57 @@ function renderFicha(s) {
   <div class="attrs">${attrs}</div>
   <div class="hr-red" style="margin-top:18px"></div>
 
-  ${vital('pv', 'PV', I.heart, 'pvMax')}
+  ${vital('pv', 'PV', I.heart, null)}
   ${vital('san', 'SAN', I.brain, 'sanMax')}`;
+}
+
+function autosize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight + 2, 700) + 'px'; }
+function autosizeAll() { $$('textarea.autosize').forEach(autosize); }
+const secHead = (n, t) => `<div class="sec-h"><b>${n}</b><span>${t}</span></div>`;
+const tf = (label, k, v, ph = '') => `<div class="dfield"><label>${label}<input data-input="field" data-k="${k}" value="${esc(v)}" maxlength="80" placeholder="${esc(ph)}"></label></div>`;
+const ta = (label, k, v, scope = 'field', ph = '') => `<div class="dfield"><label>${label}<textarea class="autosize" data-input="${scope}" data-k="${k}" rows="3" maxlength="5000" placeholder="${esc(ph)}">${esc(v)}</textarea></label></div>`;
+
+function renderThreat(s) {
+  return `
+  <header class="dossier">
+    <div class="d-kicker">Registro de ameaça</div>
+    <div class="d-num">OBL — AMEAÇA Nº <span class="hide-edit">${pad4(s.num)}</span><input class="num-input only-edit" type="number" inputmode="numeric" min="1" max="9999" value="${s.num}" data-input="num" aria-label="Número da ameaça"></div>
+    <h1 class="d-title" id="dTitle">${esc(s.name || 'Nome da ameaça')}</h1>
+    <p class="d-sub">Identificação ou codinome atribuído pela corporação.</p>
+  </header>
+
+  ${secHead('01', 'Identificação')}
+  <section class="card dcard">
+    <div class="id-top">
+      <button class="avatar" data-action="avatar" aria-label="Alterar imagem da ameaça"><img src="${esc(s.avatar || AVATAR)}" alt=""><span class="cam">${I.cam}</span></button>
+      <div class="id-fields">${tf('Nome', 'name', s.name, 'Nome da ameaça')}${tf('Codinome', 'codename', s.codename)}</div>
+    </div>
+    <div class="row2">${tf('Categoria', 'category', s.category)}${tf('Classificação de ameaça', 'threat', s.threat)}</div>
+    ${ta('Descrição', 'description', s.description)}
+    ${ta('Comportamento conhecido', 'behavior', s.behavior)}
+  </section>
+
+  ${secHead('02', 'Atributos')}
+  <div class="attrs">${attrsHTML(s)}</div>
+
+  ${secHead('03', 'Barra de vida')}
+  ${vitalHTML(s, 'pv', 'PV', I.heart, null)}`;
+}
+function renderRecords(s) {
+  const r = s.rec;
+  return `
+  <header class="dossier slim">
+    <div class="d-kicker">OBL — Ameaça Nº ${pad4(s.num)}</div>
+    <h1 class="d-title sm">${esc(s.name || 'Nome da ameaça')}</h1>
+  </header>
+  ${secHead('07', 'Registros da Oblivius Veritas')}
+  <section class="card dcard">
+    ${ta('Pistas', 'pistas', r.pistas, 'rec')}
+    ${ta('Padrões de comportamento', 'padroes', r.padroes, 'rec')}
+    ${ta('Informações ocultas', 'ocultas', r.ocultas, 'rec')}
+    ${ta('Condições especiais', 'condicoes', r.condicoes, 'rec')}
+    ${ta('Observações', 'obs', r.obs, 'rec')}
+  </section>`;
 }
 
 function sortedSkills(s) {
@@ -401,7 +473,7 @@ function renderSkills(s) {
   <div class="banner-wrap"><div class="banner"><h2>Modificadores de Perícias</h2>
     <span class="icon-btn" style="color:var(--cream)" aria-hidden="true">${I.eye}</span></div></div>
   <div class="subhead">
-    <span class="chip title">Perícias</span>
+    <span class="chip title">${pfx(s, '04')}Perícias</span>
     <button class="chip" data-action="sort">${labels[ui.sort]}</button>
     <button class="chip ghost" data-action="sortdir" aria-label="Inverter ordem">${ui.dir > 0 ? I.arrowUp : I.arrowDown}</button>
     <button class="chip ${ui.group ? 'on' : 'ghost'}" data-action="group">Agrupar</button>
@@ -442,7 +514,7 @@ function panelAbilities(s) {
       <div class="ic-actions"><button class="btn sm" data-action="ability-use" data-id="${a.id}">${a.custo ? `Usar · −${a.custo} PA` : a.dano ? 'Rolar dano' : 'Usar'}</button></div>
     </article>`).join('');
   return `
-    <div class="panel-head"><h3>Habilidades</h3><span class="count ${own >= LIMITS.abilities ? 'full' : ''}">${own}/${LIMITS.abilities}</span></div>
+    <div class="panel-head"><h3>${pfx(s, '05')}Habilidades</h3><span class="count ${own >= LIMITS.abilities ? 'full' : ''}">${own}/${LIMITS.abilities}</span></div>
     ${cards || '<div class="empty">Adicione novas habilidades para vê-las aqui.</div>'}
     <button class="btn" data-action="ability-add">${I.plus} Nova habilidade</button>`;
 }
@@ -474,7 +546,7 @@ function panelEquip(s) {
       <span class="only-edit"><button class="pencil" data-action="item-del" data-id="${i.id}" aria-label="Excluir item">${I.trash}</button></span>
     </div>`).join('');
   return `
-    <div class="panel-head"><h3>Armas</h3><span class="count ${s.weapons.length >= LIMITS.weapons ? 'full' : ''}">${s.weapons.length}/${LIMITS.weapons}</span></div>
+    <div class="panel-head"><h3>${pfx(s, '06')}Armas</h3><span class="count ${s.weapons.length >= LIMITS.weapons ? 'full' : ''}">${s.weapons.length}/${LIMITS.weapons}</span></div>
     ${weapons || '<div class="ic-meta">Nenhuma arma equipada.</div>'}
     <button class="btn ghost" data-action="weapon-add">${I.plus} Nova arma</button>
     <div class="sub-title"><h3>Inventário</h3><span class="count ${units >= LIMITS.items ? 'full' : ''}">${units}/${LIMITS.items}</span></div>
@@ -614,11 +686,16 @@ H['pa-ref'] = () => {
 H['pa-gain'] = el => { const s = cur(); s.pa += Number(el.dataset.v); save(); render(); closeModal(); flash(`+${el.dataset.v} PA`); };
 H['attr'] = el => { const s = cur(), k = el.dataset.k; s.attrs[k] = clamp(s.attrs[k] + Number(el.dataset.d), 0, 30); save(); render(); };
 H['vital'] = el => {
-  const s = cur(), k = el.dataset.k, max = k === 'pv' ? s.pvMax : s.sanMax;
+  const s = cur(), k = el.dataset.k, max = k === 'pv' ? 999999 : s.sanMax;
   s[k] = clamp(s[k] + Number(el.dataset.d), 0, max); save(); render();
 };
 H['vital-edit'] = el => {
   const s = cur(), k = el.dataset.k, label = k === 'pv' ? 'PV' : 'SAN', mk = k + 'Max';
+  if (k === 'pv') {
+    formModal({ title: 'Pontos de vida', fields: [{ k: 'v', label: 'PV atual', type: 'number', value: s.pv, min: 0, max: 7, hint: 'Sem limite máximo.' }],
+      onSubmit: v => { s.pv = int(v.v, s.pv, 0, 999999); save(); render(); } });
+    return;
+  }
   formModal({
     title: label,
     fields: [[
@@ -829,9 +906,9 @@ H['reset-all'] = () => confirmBox('Apagar TODAS as fichas deste navegador? Isso 
 const drawer = $('#drawer');
 function drawerHTML() {
   const items = db.order.map(id => {
-    const s = db.sheets[id], d = DESCS[s.desc];
-    return `<div class="sheet-item ${id === db.current ? 'cur' : ''}">
-      <button class="open" data-action="sheet-open" data-id="${id}"><img src="${esc(s.avatar || AVATAR)}" alt=""><span class="t"><b>${esc(s.name || 'Sem nome')}</b><small>${d ? d.name : 'Sem descrição'}${s.occupation ? ' · ' + esc(s.occupation) : ''}</small></span></button>
+    const s = db.sheets[id], d = DESCS[s.desc], th = s.kind === 'ameaca';
+    return `<div class="sheet-item ${id === db.current ? 'cur' : ''} ${th ? 'threat' : ''}">
+      <button class="open" data-action="sheet-open" data-id="${id}"><img src="${esc(s.avatar || AVATAR)}" alt=""><span class="t"><b>${esc(s.name || (th ? 'Ameaça sem nome' : 'Sem nome'))}</b><small>${th ? 'Ameaça Nº ' + pad4(s.num) + (s.category ? ' · ' + esc(s.category) : '') : (d ? d.name : 'Sem descrição') + (s.occupation ? ' · ' + esc(s.occupation) : '')}</small></span></button>
       <span class="acts">
         <button data-action="sheet-dup" data-id="${id}" aria-label="Duplicar">${I.copy}</button>
         <button data-action="sheet-export" data-id="${id}" aria-label="Exportar">${I.download}</button>
@@ -848,12 +925,21 @@ H['open-drawer'] = () => { paintDrawer(); drawer.classList.add('open'); drawer.s
 H['close-drawer'] = () => { drawer.classList.remove('open'); drawer.setAttribute('aria-hidden', 'true'); };
 H['sheet-open'] = el => { db.current = el.dataset.id; save(); H['close-drawer'](); render(); };
 H['sheet-new'] = () => {
-  const s = blankSheet(); db.sheets[s.id] = s; db.order.push(s.id); db.current = s.id;
-  ui.edit = true; ui.page = 'ficha'; saveUI(); save(); H['close-drawer'](); render();
+  openModal(`<h2>Nova ficha</h2><div class="pick">
+    <button type="button" data-action="sheet-create" data-kind="jogador"><b>Personagem</b><span>Ficha de agente (jogador).</span></button>
+    <button type="button" data-action="sheet-create" data-kind="ameaca"><b>Ameaça</b><span>Registro de ameaça da Oblivius Veritas.</span></button></div>
+    <div class="actions"><button class="btn ghost" data-action="close-modal">Cancelar</button></div>`);
+};
+H['sheet-create'] = el => {
+  const s = blankSheet(el.dataset.kind === 'ameaca' ? 'ameaca' : 'jogador');
+  if (s.kind === 'ameaca') s.num = nextThreatNum();
+  db.sheets[s.id] = s; db.order.push(s.id); db.current = s.id;
+  ui.edit = true; ui.page = 'ficha'; saveUI(); save(); closeModal(); H['close-drawer'](); render();
 };
 H['sheet-dup'] = el => {
   const src = db.sheets[el.dataset.id], c = normalizeSheet(JSON.parse(JSON.stringify(src)));
-  c.id = uid(); c.name = (src.name + ' (cópia)').slice(0, 60); c.history = [];
+  c.id = uid(); c.name = ((src.name ? src.name + ' ' : '') + '(cópia)').slice(0, 60); c.history = [];
+  if (c.kind === 'ameaca') c.num = nextThreatNum();
   db.sheets[c.id] = c; db.order.splice(db.order.indexOf(src.id) + 1, 0, c.id); save(); paintDrawer(); flash('Ficha duplicada');
 };
 H['sheet-del'] = el => {
@@ -925,6 +1011,14 @@ document.addEventListener('input', e => {
   const s = cur();
   if (k === 'name') { s.name = el.value.slice(0, 60); document.title = `${s.name || 'Ficha'} — Protocolo: Oblivion`; }
   else if (k === 'attr') { const v = el.value === '' ? null : int(el.value, 0, 0, 30); if (v === null) return; s.attrs[el.dataset.k] = v; }
+  else if (k === 'field' && s.kind === 'ameaca') {
+    const f = el.dataset.k;
+    if (THREAT_FIELDS.includes(f)) s[f] = el.value.slice(0, f === 'description' || f === 'behavior' ? 5000 : 80);
+    if (f === 'name') { const t = $('#dTitle'); if (t) t.textContent = s.name || 'Nome da ameaça'; document.title = `${s.name || 'Ameaça'} — Protocolo: Oblivion`; }
+    if (el.tagName === 'TEXTAREA') autosize(el);
+  }
+  else if (k === 'rec' && s.rec) { if (REC_KEYS.includes(el.dataset.k)) s.rec[el.dataset.k] = el.value.slice(0, 5000); autosize(el); }
+  else if (k === 'num') { const n = Math.trunc(Number(el.value)); if (Number.isFinite(n) && n >= 1 && n <= 9999) s.num = n; }
   else if (k === 'occupation') s.occupation = el.value.slice(0, 60);
   else if (k === 'tabtext') { const t = s.tabs.find(x => x.id === el.dataset.id); if (t) t.text = el.value.slice(0, 20000); }
   save();
