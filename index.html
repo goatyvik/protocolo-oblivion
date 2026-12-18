@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<title>Protocolo: Oblivion — Ficha</title>
+<meta name="description" content="Ficha de personagem do RPG PROTOCOLO: OBLIVION. As fichas ficam salvas no seu navegador.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header id="topbar">
+  <button class="icon-btn" data-action="open-drawer" aria-label="Minhas fichas" id="btnMenu"></button>
+  <button class="mode-btn" data-action="toggle-edit" aria-label="Alternar modo de edição">
+    <span class="mode-ico" id="icoSwap"></span>
+    <span id="modeLabel">Modo de edição</span>
+  </button>
+  <div class="top-right">
+    <button class="icon-btn" data-action="dice" aria-label="Rolar dados" id="btnDice"></button>
+    <button class="icon-btn" data-action="settings" aria-label="Configurações" id="btnGear"></button>
+    <button class="icon-btn" data-action="history" aria-label="Histórico de rolagens" id="btnClock"></button>
+  </div>
+</header>
+
+<main id="view" aria-live="polite"></main>
+
+<nav id="bottomnav" aria-label="Seções da ficha">
+  <button data-action="goto" data-page="ficha" aria-label="Ficha" id="navFicha"></button>
+  <button data-action="goto" data-page="pericias" aria-label="Perícias" id="navPericias"></button>
+  <button data-action="goto" data-page="itens" aria-label="Habilidades e equipamentos" id="navItens"></button>
+</nav>
+
+<div id="drawer" aria-hidden="true">
+  <div class="drawer-backdrop" data-action="close-drawer"></div>
+  <aside class="drawer-panel" id="drawerPanel"></aside>
+</div>
+
+<div id="modal-root"></div>
+<div id="roll-root"></div>
+<div id="flash" role="status"></div>
+
+<input type="file" id="fileAvatar" accept="image/*" hidden>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+
+<script src="js/app.js"></script>
+</body>
+</html>
