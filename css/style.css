@@ -313,3 +313,83 @@ body.editing .a-val{outline:2px dashed #ffffff55;outline-offset:3px}
 .sheet-item.threat .t small{color:var(--red-l)}
 .sheet-item.threat{border-left:3px solid var(--red)}
 .pick span{display:block}
+
+/* ---------- rótulos do menu (só aparecem no desktop) ---------- */
+#bottomnav .nl{display:none}
+*{scrollbar-color:#4a1519 #0a0a0a}
+
+/* ---------- desktop ---------- */
+@media (hover:hover){
+  .btn:hover{filter:brightness(1.18)}
+  .icon-btn:hover,.mode-btn:hover,.pencil:hover,.qbtn:hover,.pa-btns button:hover,.stepper button:hover,.vital-in button.arrow:hover{background:#ffffff14}
+  .skill:hover{background:#1c1c1c;outline:1px solid #6e0d12}
+  .sheet-item:hover{border-color:var(--red-d)}
+  .tab:hover:not(.on)>span{color:var(--ink)}
+  .pick button:hover{border-color:var(--red)}
+  .dice-grid button:hover{background:var(--red-d)}
+  .chip:hover{filter:brightness(1.2)}
+  button,.skill{cursor:pointer}
+}
+@media (min-width:900px){
+  :root{--top:60px}
+  #topbar{max-width:1100px;padding-left:16px;padding-right:16px}
+  .mode-btn{flex:none;margin:0 auto 0 12px;padding:0 18px}
+  #view{max-width:1100px;padding:28px 20px 48px 246px}
+
+  /* menu lateral */
+  #bottomnav{position:fixed;left:max(16px,calc(50% - 550px));top:calc(var(--top) + 28px);bottom:auto;right:auto;width:210px;height:auto;margin:0;padding:6px;
+    flex-direction:column;gap:4px;background:#0c0c0c;border:1px solid #3d1518;border-top:1px solid #3d1518;border-radius:14px}
+  #bottomnav button,#bottomnav button.on,#bottomnav button:first-child.on,#bottomnav button:last-child.on{
+    flex:none;margin:0;clip-path:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:12px 14px;border-radius:9px;text-align:left}
+  #bottomnav button svg{width:28px;height:28px;flex:none}
+  #bottomnav .nl{display:block;font-variant:small-caps;font-weight:700;letter-spacing:.05em;font-size:1.08rem;line-height:1.15;color:var(--cream)}
+  #bottomnav button.on .nl{color:var(--ink)}
+  #bottomnav button:not(.on):hover{background:#1a0b0c}
+
+  /* resultado de rolagem no canto */
+  #roll-root{bottom:24px;left:auto;right:24px;justify-content:flex-end;padding:0}
+  .roll-card{max-width:420px}
+
+  /* ficha de jogador */
+  .g-grid,#view>.g-profile{}
+  #view:has(.g-profile){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"profile vitals" "attrs attrs";gap:6px 28px;align-items:start}
+  .g-profile{grid-area:profile}
+  .g-vitals{grid-area:vitals;padding-top:6px}
+  .g-attrs{grid-area:attrs}
+  .g-vitals .vital:first-child{margin-top:18px}
+  .attr .a-val{width:92px;height:92px}
+  .a-input{font-size:3.4rem}
+  .attrs{gap:16px}
+  .section-title{margin-top:20px}
+
+  /* ficha de ameaça */
+  .t-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0 32px;align-items:start}
+  .dossier{margin-bottom:0}
+
+  /* perícias em duas colunas */
+  .skills{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;align-items:start}
+  .group-title{font-size:1.25rem}
+
+  /* habilidades / equipamentos em grade */
+  .panel{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:start;min-height:60vh;padding:20px}
+  .panel>.panel-head,.panel>.sub-title,.panel>.empty,.panel>.ic-meta,.panel>textarea.notes{grid-column:1/-1}
+  .panel>.btn{justify-self:start;grid-column:1/-1}
+  .panel textarea.notes{min-height:55vh}
+  .item-card{align-self:start}
+
+  /* registros */
+  .dcard{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
+  .dcard>.dfield:last-child:nth-child(odd){grid-column:1/-1}
+  .dcard .id-top,.dcard>.row2,.dcard>.dfield:has(textarea[data-k=description]),.dcard>.dfield:has(textarea[data-k=behavior]){grid-column:1/-1}
+  .dcard>.dfield textarea{min-height:110px}
+  .dcard .row2{gap:20px}
+
+  .modal{max-width:620px;border-radius:16px}
+  .drawer-panel{width:380px}
+  .vital{margin-top:22px}
+}
+@media (min-width:1300px){
+  #view{max-width:1240px;padding-right:28px;padding-left:266px}
+  #topbar{max-width:1240px}
+  #bottomnav{left:max(16px,calc(50% - 620px))}
+}
