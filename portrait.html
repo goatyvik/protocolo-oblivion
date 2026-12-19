@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portrait — Protocolo: Oblivion</title>
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="obs" data-bg="transparent">
+<div id="host"></div>
+<script src="js/share.js"></script>
+<script src="js/portrait.js"></script>
+<script>
+/* Página limpa do portrait (para OBS). Parâmetros: ?id=<ficha>&bg=transparent|green|black
+ * Lê a ficha do localStorage (mesmo navegador) e atualiza ao vivo; se não achar,
+ * usa o snapshot embutido no link (#s=...). */
+(() => {
+  'use strict';
+  const KEY = 'protocolo-oblivion:v1', q = new URLSearchParams(location.search);
+  document.body.dataset.bg = ['transparent', 'green', 'black'].includes(q.get('bg')) ? q.get('bg') : 'transparent';
+  const stage = OBL_PT.mount(document.getElementById('host'));
+  let snapshot = null;
+  function fromStorage() {
+    try {
+      const d = JSON.parse(localStorage.getItem(KEY) || 'null');
+      if (!d || !d.sheets) return null;
+      return d.sheets[q.get('id') || d.current] || null;
+    } catch (e) { return null; }
+  }
+  function update() {
+    const s = fromStorage();
+    const snap = s ? OBL_PT.snapFromSheet(s) : snapshot;
+    if (snap) OBL_PT.render(stage, snap, 'obs');
+  }
+  addEventListener('storage', e => { if (e.key === KEY) update(); });
+  setInterval(update, 1000);
+  const m = /^#s=(.+)$/.exec(location.hash);
+  (async () => {
+    if (m) { try { const o = await OBL_SHARE.decode(m[1]); snapshot = OBL_PT.snapFromSheet(o.sheet || o); } catch (e) { /* ignora */ } }
+    update();
+  })();
+})();
+</script>
+</body>
+</html>
