@@ -393,3 +393,66 @@ body.editing .a-val{outline:2px dashed #ffffff55;outline-offset:3px}
   #topbar{max-width:1240px}
   #bottomnav{left:max(16px,calc(50% - 620px))}
 }
+
+/* ---------- fonte Special Elite (máquina de escrever) ---------- */
+@font-face{font-family:"Special Elite";src:url("../fonts/special-elite.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+.d-kicker,.d-num,.d-sub,.sec-h span,.dfield label,.pt-lbl{font-family:"Special Elite","Courier New",monospace;font-variant:normal;text-transform:uppercase}
+.d-sub{text-transform:none;font-style:normal}
+.sec-h span{font-weight:400;letter-spacing:.08em;font-size:1.15rem}
+.dfield label{font-weight:400;letter-spacing:.1em;font-size:.78rem}
+.dfield label input,.dfield label textarea,.dfield label select{text-transform:none}
+
+/* ---------- perícias: dica no modo de edição ---------- */
+.skill-edit .hint{color:var(--muted);font-size:.8rem;text-align:right}
+
+/* ---------- portrait ---------- */
+.pt-fit{position:relative;width:100%;height:0;padding-top:57.5%;overflow:hidden;background:var(--pt-bg,#050505)}
+.pt-stage{position:absolute;left:0;top:0;width:1480px;height:851px;transform-origin:0 0;color:#f4f4f4;font-family:var(--font)}
+.pt-gfx{position:absolute;inset:0}
+.pt-name{position:absolute;left:620px;top:190px;width:830px}
+.pt-first{line-height:1;letter-spacing:.01em;white-space:nowrap;text-shadow:0 2px 18px #000,0 0 6px #0008}
+.pt-last{line-height:1.05;margin-top:4px;letter-spacing:.01em;white-space:nowrap;text-shadow:0 2px 14px #000a}
+.pt-lbl{display:block;font-size:30px;letter-spacing:.22em;color:#e0e0e0;margin-bottom:2px;text-shadow:0 0 8px #000,0 2px 10px #000}
+.pt-pa{position:absolute;left:80px;top:540px}
+.pt-pa .pt-num{font-size:176px;line-height:1;text-shadow:0 0 24px rgba(255,255,255,.55)}
+.pt-stats{position:absolute;left:620px;top:560px;display:flex;gap:80px}
+.pt-stat{position:relative}
+.pt-stat[hidden]{display:none}
+.pt-stats .pt-num{font-size:104px;line-height:1;font-weight:700;text-shadow:0 2px 16px #000}
+.pt-val{display:inline-block;white-space:nowrap}
+.pt-ref{font-style:normal;font-size:54px;color:#b8b8b8;margin-left:6px}
+.pt-num{display:inline-block}
+.pt-up{animation:ptUp 1.2s ease-out}
+.pt-down{animation:ptDown 1.2s ease-out}
+@keyframes ptUp{0%{transform:scale(1.35);color:#8dffb4;text-shadow:0 0 28px #1fd16a}100%{transform:scale(1)}}
+@keyframes ptDown{0%{transform:scale(1.35);color:#ff4a4a;text-shadow:0 0 28px #ff1a1a}100%{transform:scale(1)}}
+.pt-delta{position:absolute;right:0;top:-28px;font-size:68px;font-weight:700;pointer-events:none;animation:ptFloat 2.2s ease-out forwards}
+.pt-delta.up{color:#8dffb4;text-shadow:0 0 16px #1fbf60}
+.pt-delta.down{color:#ff4a4a;text-shadow:0 0 16px #c00}
+@keyframes ptFloat{0%{opacity:0;transform:translateY(24px)}15%{opacity:1}100%{opacity:0;transform:translateY(-80px)}}
+
+body.obs{background:transparent;margin:0;overflow:hidden;min-height:100vh;display:grid;place-items:center}
+body.obs::before{display:none}
+body.obs[data-bg=green]{background:#00ff00}
+body.obs[data-bg=black]{background:#000}
+body.obs #host{width:min(100vw,calc(100vh * 1480 / 851))}
+body.obs .pt-fit{background:transparent}
+
+/* página do portrait na ficha */
+.pt-card{border:1px solid #3d1518;border-radius:14px;overflow:hidden;background:#050505}
+.pt-quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 6px}
+.pt-q{background:#121212;border:1px solid #2e1a1c;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.pt-q .l{font-variant:small-caps;letter-spacing:.08em;color:var(--red-l);font-weight:700}
+.pt-q .v{font-size:1.8rem;line-height:1}
+.pt-q .b{display:flex;gap:6px}
+.pt-q .b button{min-width:44px;height:40px;padding:0 8px;border-radius:8px;background:#1f1f1f;font-size:1.15rem}
+.pt-q .b button:active{background:var(--red)}
+.pt-note{color:var(--muted);font-size:.9rem;margin:6px 2px 14px}
+.pt-cols{display:grid;grid-template-columns:1fr;gap:16px}
+.pt-set h3,.pt-obs h3{color:var(--red-l);font-size:1.2rem}
+.pt-help{margin:0;color:#c8c8c8;font-size:.9rem;line-height:1.45}
+.chk{display:flex;gap:10px;align-items:center;margin-bottom:6px}
+.chk input{width:20px;height:20px;accent-color:var(--red)}
+@media (hover:hover){.pt-q .b button:hover{background:var(--red-d)}}
+@media (min-width:900px){.pt-cols{grid-template-columns:1fr 1fr;align-items:start}.dcard.pt-set,.dcard.pt-obs{display:flex}}
+@media (max-width:899px){.pt-quick{grid-template-columns:1fr 1fr}.pt-q:first-child{grid-column:1/-1}}
