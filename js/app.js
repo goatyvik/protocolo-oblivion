@@ -176,6 +176,8 @@ const I = {
   dice: svg(`<path d="M5 40L17 18l12 22z" fill="currentColor"/><rect x="24" y="6" width="15" height="15" rx="2.500" transform="rotate(28 31.500 13.500)" fill="currentColor"/><rect x="29" y="27" width="13" height="13" rx="2.500" transform="rotate(14 35.500 33.500)" fill="currentColor"/>`, '0 0 48 48'),
   doc: svg(`<path fill-rule="evenodd" fill="currentColor" d="M9 4h21l10 10v30H9zM15 17h8v3h-8zM15 25h18v3H15zM15 32h18v3H15z"/>`, '0 0 48 48'),
   eyeF: svg(`<path fill-rule="evenodd" fill="currentColor" d="M2 24C7 14 14 9 24 9s17 5 22 15c-5 10-12 15-22 15S7 34 2 24zM24 15a9 9 0 1 0 0 18 9 9 0 1 0 0-18z"/><circle cx="24" cy="24" r="4.500" fill="currentColor"/>`, '0 0 48 48'),
+  frame: svg(`<path fill-rule="evenodd" fill="currentColor" d="M4 7h40v34H4zM8 11v26h32V11z"/><circle cx="24" cy="20" r="5.500" fill="currentColor"/><path d="M13 35c1-6 5-9 11-9s10 3 11 9z" fill="currentColor"/>`, '0 0 48 48'),
+  share: svg(`<circle cx="18" cy="5" r="3" ${stroke}/><circle cx="6" cy="12" r="3" ${stroke}/><circle cx="18" cy="19" r="3" ${stroke}/><path d="M8.600 10.500l6.800-4M8.600 13.500l6.800 4" ${stroke}/>`),
   hand: svg(`<g fill="currentColor"><rect x="9" y="14" width="6" height="20" rx="3" transform="rotate(-24 12 34)"/><rect x="16.500" y="6" width="6" height="26" rx="3" transform="rotate(-9 19.500 32)"/><rect x="24.500" y="5" width="6" height="27" rx="3" transform="rotate(3 27.500 32)"/><rect x="32.500" y="8" width="6" height="25" rx="3" transform="rotate(15 35.500 33)"/><path d="M7 33c-1.500 4 1 10 6 12 5 2 11 2 15 0 5-2 8-7 8-12-4-1-8 2-12 3-3 .500-5-1-7-3-3-3-8-3-10 0z"/></g>`, '0 0 48 48'),
 };
 const dieSVG = sides => {
@@ -196,7 +198,7 @@ const AVATAR = 'icons/avatar.png';
    ===================================================================== */
 function blankSheet(kind = 'jogador') {
   const skills = {};
-  SKILLS.forEach(k => skills[k.id] = { die: 4, mod: 0 });
+  SKILLS.forEach(k => skills[k.id] = { die: 4 });
   const s = {
     id: uid(), kind, name: kind === 'ameaca' ? '' : 'Novo Agente', occupation: '', desc: '', avatar: null,
     pa: START.pa,
@@ -204,6 +206,7 @@ function blankSheet(kind = 'jogador') {
     pv: START.pv, san: START.san, sanMax: START.san,   // PV não tem máximo
     skills, abilities: [], weapons: [], items: [], tabs: [], history: [],
   };
+  s.portrait = { img: null, first: '', last: '', pvRef: kind === 'ameaca' ? 0 : 17, showPa: true, showSan: true };
   if (kind === 'ameaca') {
     Object.assign(s, { num: 1, codename: '', category: '', threat: '', description: '', behavior: '',
       rec: { pistas: '', padroes: '', ocultas: '', condicoes: '', obs: '' } });
@@ -236,11 +239,18 @@ function normalizeSheet(r) {
   s.avatar = typeof r.avatar === 'string' && /^data:image\/(png|jpe?g|webp|gif|svg\+xml)/.test(r.avatar) ? r.avatar : null;
   s.pa = int(r.pa, s.pa, 0, 999);
   ATTRS.forEach(a => s.attrs[a.id] = int(r.attrs && r.attrs[a.id], START.attr, 0, 30));
+  const pr = r.portrait && typeof r.portrait === 'object' ? r.portrait : {};
+  s.portrait = {
+    img: typeof pr.img === 'string' && /^data:image\/(png|jpe?g|webp)/.test(pr.img) ? pr.img : null,
+    first: str(pr.first, '', 40), last: str(pr.last, '', 60),
+    pvRef: pr.pvRef == null ? s.portrait.pvRef : int(pr.pvRef, 17, 0, 999999),
+    showPa: pr.showPa !== false, showSan: pr.showSan !== false,
+  };
   s.pv = int(r.pv, START.pv, 0, 999999);
   s.sanMax = int(r.sanMax, START.san, 1, 999); s.san = int(r.san, s.sanMax, 0, s.sanMax);
   SKILLS.forEach(k => {
     const x = r.skills && r.skills[k.id];
-    s.skills[k.id] = { die: DIES.includes(x && x.die) ? x.die : 4, mod: int(x && x.mod, 0, -99, 99) };
+    s.skills[k.id] = { die: DIES.includes(x && x.die) ? x.die : 4 };
   });
   const arr = v => (Array.isArray(v) ? v.filter(o => o && typeof o === 'object') : []);
   s.abilities = arr(r.abilities).filter(a => !a.fixed).slice(0, LIMITS.abilities).map(a => ({
@@ -289,7 +299,8 @@ const cur = () => db.sheets[db.current];
 
 let ui = { edit: true, page: 'ficha', tab: 'habilidades', sort: 'nome', dir: 1, group: false };
 try { Object.assign(ui, JSON.parse(localStorage.getItem(UI_KEY) || '{}')); } catch (e) { /* ignora */ }
-if (!['ficha', 'pericias', 'itens', 'registros'].includes(ui.page)) ui.page = 'ficha';
+if (!['ficha', 'pericias', 'itens', 'registros', 'portrait'].includes(ui.page)) ui.page = 'ficha';
+if (!/^(transparent|black|green)$/.test(ui.ptbg)) ui.ptbg = 'transparent';
 const saveUI = () => { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (e) { /* ignora */ } };
 save();
 
@@ -299,19 +310,24 @@ save();
 const view = $('#view');
 let lastPage = null;
 
+function pagesFor(s) {
+  const base = [['ficha', s.kind === 'ameaca' ? I.doc : I.person, s.kind === 'ameaca' ? 'Registro' : 'Ficha'], ['pericias', I.dice, 'Perícias'], ['itens', I.hand, 'Habilidades e equipamentos']];
+  if (s.kind === 'ameaca') base.push(['registros', I.eyeF, 'Registros da Oblivius Veritas']);
+  base.push(['portrait', I.frame, 'Portrait (OBS)']);
+  return base;
+}
 function render() {
   const s = cur();
   document.body.classList.toggle('editing', ui.edit);
   $('#modeLabel').textContent = ui.edit ? 'Modo de edição' : 'Modo de jogo';
   const threat = s.kind === 'ameaca';
-  const pages = threat
-    ? [['ficha', I.doc, 'Registro'], ['pericias', I.dice, 'Perícias'], ['itens', I.hand, 'Habilidades e equipamentos'], ['registros', I.eyeF, 'Registros da Oblivius Veritas']]
-    : [['ficha', I.person, 'Ficha'], ['pericias', I.dice, 'Perícias'], ['itens', I.hand, 'Habilidades e equipamentos']];
+  const pages = pagesFor(s);
   if (!pages.some(p => p[0] === ui.page)) ui.page = 'ficha';
   $('#bottomnav').innerHTML = pages.map(([id, ic, label]) =>
     `<button data-action="goto" data-page="${id}" aria-label="${label}" class="${ui.page === id ? 'on' : ''}" aria-current="${ui.page === id ? 'page' : 'false'}">${ic}<span class="nl">${label}</span></button>`).join('');
   const y = window.scrollY;
-  view.innerHTML = ui.page === 'ficha' ? (threat ? renderThreat(s) : renderFicha(s)) : ui.page === 'pericias' ? renderSkills(s) : ui.page === 'registros' ? renderRecords(s) : renderItems(s);
+  view.innerHTML = ui.page === 'ficha' ? (threat ? renderThreat(s) : renderFicha(s)) : ui.page === 'pericias' ? renderSkills(s) : ui.page === 'registros' ? renderRecords(s) : ui.page === 'portrait' ? renderPortrait(s) : renderItems(s);
+  if (ui.page === 'portrait') mountPortrait(s); else OBL_PT.reset();
   autosizeAll();
   $$('button[aria-label]').forEach(b => { if (!b.title) b.title = b.getAttribute('aria-label'); });
   window.scrollTo(0, lastPage === ui.page ? y : 0);
@@ -436,6 +452,56 @@ function renderRecords(s) {
   </section>`;
 }
 
+function renderPortrait(s) {
+  const p = s.portrait, threat = s.kind === 'ameaca';
+  const q = (k, label, val, steps) => `<div class="pt-q"><span class="l">${label}</span><span class="v">${val}</span><div class="b">${steps.map(d => `<button data-action="pt-adj" data-k="${k}" data-d="${d}" aria-label="${d > 0 ? 'Aumentar' : 'Diminuir'} ${label} em ${Math.abs(d)}">${d > 0 ? '+' : '−'}${Math.abs(d) > 1 ? Math.abs(d) : ''}</button>`).join('')}</div></div>`;
+  return `
+  <div class="pt-page">
+    <div class="banner-wrap"><div class="banner"><h2>Portrait</h2></div></div>
+    <div class="pt-card" id="ptHost"></div>
+    <div class="pt-quick">
+      ${q('pv', 'PV', s.pv, [-5, -1, 1, 5])}
+      ${threat ? '' : q('san', 'SAN', s.san + '/' + s.sanMax, [-1, 1])}
+      ${threat ? '' : q('pa', 'PA', s.pa, [-1, 1])}
+    </div>
+    <p class="pt-note">As mudanças de PV, SAN e PA feitas aqui (ou na ficha) aparecem no portrait com +/− animado.</p>
+    <div class="pt-cols">
+      <section class="card dcard pt-set">
+        <h3>Aparência</h3>
+        <div class="menu-list" style="flex-direction:row;flex-wrap:wrap">
+          <button class="btn ghost" data-action="pt-img">${I.cam} Imagem do portrait</button>
+          ${p.img ? '<button class="btn ghost" data-action="pt-img-clear">Usar a da ficha</button>' : ''}
+        </div>
+        <div class="row2">
+          <div class="dfield"><label>Nome grande<input data-input="ptf" data-k="first" value="${esc(p.first)}" maxlength="40" placeholder="Automático"></label></div>
+          <div class="dfield"><label>Sobrenome<input data-input="ptf" data-k="last" value="${esc(p.last)}" maxlength="60" placeholder="Automático"></label></div>
+        </div>
+        <div class="dfield"><label>PV exibido como NÚMERO/…<input data-input="ptf" data-k="pvRef" type="number" inputmode="numeric" min="0" max="999999" value="${p.pvRef}" placeholder="17"></label><span class="hint">0 esconde o “/valor”.</span></div>
+        ${threat ? '' : `<label class="chk"><input type="checkbox" data-input="ptc" data-k="showPa" ${p.showPa ? 'checked' : ''}> Mostrar PA</label>
+        <label class="chk"><input type="checkbox" data-input="ptc" data-k="showSan" ${p.showSan ? 'checked' : ''}> Mostrar sanidade</label>`}
+      </section>
+      <section class="card dcard pt-obs">
+        <h3>Usar no OBS</h3>
+        <div class="dfield"><label>Fundo da janela/link
+          <select data-input="ptbg"><option value="transparent" ${ui.ptbg === 'transparent' ? 'selected' : ''}>Transparente (fonte de navegador)</option><option value="green" ${ui.ptbg === 'green' ? 'selected' : ''}>Verde (captura de janela + chroma key)</option><option value="black" ${ui.ptbg === 'black' ? 'selected' : ''}>Preto</option></select></label></div>
+        <div class="menu-list" style="flex-direction:row;flex-wrap:wrap">
+          <button class="btn" data-action="pt-open">Abrir janela do portrait</button>
+          <button class="btn ghost" data-action="pt-copy">Copiar link</button>
+        </div>
+        <p class="pt-help"><b>Janela:</b> abra no mesmo navegador da ficha e capture com <i>Captura de janela</i> no OBS (fundo verde + filtro Chroma key). Ela acompanha a ficha ao vivo.<br>
+        <b>Link:</b> use numa <i>Fonte de navegador</i> (1480×851). A fonte do OBS tem armazenamento próprio: ela só acompanha a ficha ao vivo se a ficha estiver aberta numa Doca de navegador do próprio OBS; fora disso o link mostra o estado do momento em que foi copiado.</p>
+      </section>
+    </div>
+  </div>`;
+}
+function mountPortrait(s) {
+  const stage = OBL_PT.mount($('#ptHost'));
+  OBL_PT.render(stage, OBL_PT.snapFromSheet(s), s.id);
+}
+function refreshPortrait() {
+  const st = $('#ptHost .pt-stage'); if (st) OBL_PT.render(st, OBL_PT.snapFromSheet(cur()), cur().id);
+}
+
 function sortedSkills(s) {
   const attrOrder = { corpo: 0, intelecto: 1, instinto: 2 };
   const list = [...SKILLS];
@@ -454,7 +520,6 @@ function skillRow(s, k) {
   <li>
     <div class="skill" data-action="roll-skill" data-id="${k.id}" role="button" tabindex="0" aria-label="Rolar ${k.name}">
       <span class="s-name">${esc(k.name).replace("/", "/<wbr>")}</span>
-      ${st.mod ? `<span class="s-mod">${st.mod > 0 ? '+' : '−'}${Math.abs(st.mod)}</span>` : ''}
       <button class="die" data-action="cycle-die" data-id="${k.id}" aria-label="${DIE_LABEL[st.die]} (d${st.die}) — tocar para mudar o treino">${dieSVG(st.die)}</button>
       <span class="plus">+</span>
       <span class="s-attr">${s.attrs[k.attr]}</span>
@@ -462,13 +527,7 @@ function skillRow(s, k) {
     </div>
     <div class="skill-edit">
       <span class="lvl">${DIE_LABEL[st.die]} · d${st.die}</span>
-      <span>Bônus
-        <span class="stepper" style="display:inline-flex;vertical-align:middle;margin-left:6px">
-          <button data-action="mod" data-id="${k.id}" data-d="-1" aria-label="Diminuir bônus">−</button>
-          <span>${st.mod > 0 ? '+' : ''}${st.mod}</span>
-          <button data-action="mod" data-id="${k.id}" data-d="1" aria-label="Aumentar bônus">+</button>
-        </span>
-      </span>
+      <span class="hint">Toque no dado para mudar o treino</span>
     </div>
   </li>`;
 }
@@ -479,10 +538,8 @@ function renderSkills(s) {
     body = ATTRS.map(a => `<div class="group-title">${a.name}</div><ul class="skills">${sortedSkills(s).filter(k => k.attr === a.id).map(k => skillRow(s, k)).join('')}</ul>`).join('');
   } else body = `<ul class="skills">${sortedSkills(s).map(k => skillRow(s, k)).join('')}</ul>`;
   return `
-  <div class="banner-wrap"><div class="banner"><h2>Modificadores de Perícias</h2>
-    <span class="icon-btn" style="color:var(--cream)" aria-hidden="true">${I.eye}</span></div></div>
+  <div class="banner-wrap"><div class="banner"><h2>${pfx(s, '04')}Perícias</h2></div></div>
   <div class="subhead">
-    <span class="chip title">${pfx(s, '04')}Perícias</span>
     <button class="chip" data-action="sort">${labels[ui.sort]}</button>
     <button class="chip ghost" data-action="sortdir" aria-label="Inverter ordem">${ui.dir > 0 ? I.arrowUp : I.arrowDown}</button>
     <button class="chip ${ui.group ? 'on' : 'ghost'}" data-action="group">Agrupar</button>
@@ -632,10 +689,10 @@ function showRoll(r, { log = true } = {}) {
 
 function rollSkill(id) {
   const s = cur(), k = SKILL_MAP[id], st = s.skills[id], av = s.attrs[k.attr];
-  const r = rnd(st.die), total = r + av + st.mod;
+  const r = rnd(st.die), total = r + av;
   showRoll({
     title: k.name, total,
-    detail: `d${st.die} [${r}] + ${ATTR_NAME[k.attr]} ${av}${st.mod ? ' ' + signed(st.mod) + ' bônus' : ''}`,
+    detail: `d${st.die} [${r}] + ${ATTR_NAME[k.attr]} ${av}`,
     note: DIE_LABEL[st.die],
   });
 }
@@ -740,7 +797,6 @@ H['cycle-die'] = el => {
   if (!ui.edit) { rollSkill(el.dataset.id); return; }
   st.die = DIES[(DIES.indexOf(st.die) + 1) % DIES.length]; save(); render();
 };
-H['mod'] = el => { const st = cur().skills[el.dataset.id]; st.mod = clamp(st.mod + Number(el.dataset.d), -99, 99); save(); render(); };
 H['sort'] = () => { const o = ['nome', 'atributo', 'treino']; ui.sort = o[(o.indexOf(ui.sort) + 1) % o.length]; saveUI(); render(); };
 H['sortdir'] = () => { ui.dir *= -1; saveUI(); render(); };
 H['group'] = () => { ui.group = !ui.group; saveUI(); render(); };
@@ -891,6 +947,7 @@ H['settings'] = () => {
   openModal(`<h2>Configurações</h2>
     <p>As fichas ficam salvas só neste navegador. Faça backup de vez em quando para não perdê-las ao limpar os dados do site.</p>
     <div class="menu-list">
+      <button class="btn ghost" data-action="share" data-id="${db.current}">${I.share} Compartilhar esta ficha por link</button>
       <button class="btn ghost" data-action="sheet-export" data-id="${db.current}">${I.download} Exportar esta ficha (.json)</button>
       <button class="btn ghost" data-action="export-all">${I.download} Backup de todas as fichas</button>
       <button class="btn ghost" data-action="import">${I.plus} Importar ficha ou backup</button>
@@ -904,13 +961,100 @@ H['reference'] = () => {
     <h3>Teste de perícia</h3><dd>Rolagem do dado de treino + valor do atributo correspondente (+ bônus, se houver). Treino: d4 destreinado · d8 treinado · d10 veterano · d12 mestre.</dd>
     <h3>Descrições</h3><dl>${Object.values(DESCS).map(d => `<dt>${d.name}</dt><dd>${esc(d.text)}${d.ability ? ` <i>(${esc(d.ability.name)})</i>` : ''}</dd>`).join('')}</dl>
     <h3>Perícias</h3><dl>${SKILLS.map(k => `<dt>${k.name} <small>(${ATTR_NAME[k.attr]})</small></dt><dd>${esc(k.desc)}</dd>`).join('')}</dl>
-    <h3>Atalhos de teclado (PC)</h3><dd>1–4 trocam de seção · E modo de edição · D rolar dados · H histórico · M minhas fichas · Esc fecha janelas.</dd>
+    <h3>Atalhos de teclado (PC)</h3><dd>1–5 trocam de seção · E modo de edição · D rolar dados · H histórico · M minhas fichas · Esc fecha janelas.</dd>
     <h3>Limites</h3><dd>${LIMITS.abilities} habilidades (as de Descrição não contam) · ${LIMITS.weapons} armas · ${LIMITS.items} itens no inventário.</dd>
     <div class="actions"><button class="btn ghost" data-action="close-modal">Fechar</button></div></div>`);
 };
 H['reset-all'] = () => confirmBox('Apagar TODAS as fichas deste navegador? Isso não pode ser desfeito.', () => {
   const s = blankSheet(); db = { order: [s.id], sheets: { [s.id]: s }, current: s.id }; ui.edit = true; ui.page = 'ficha'; save(); saveUI(); closeModal(); render(); flash('Tudo apagado');
 }, 'Apagar tudo');
+
+/* --- portrait --- */
+H['pt-adj'] = el => {
+  const s = cur(), k = el.dataset.k, d = Number(el.dataset.d);
+  if (k === 'pv') s.pv = clamp(s.pv + d, 0, 999999);
+  else if (k === 'san') s.san = clamp(s.san + d, 0, s.sanMax);
+  else if (k === 'pa') s.pa = clamp(s.pa + d, 0, 999);
+  save(); render();
+};
+H['pt-img'] = () => $('#filePortrait').click();
+H['pt-img-clear'] = () => { cur().portrait.img = null; save(); render(); };
+$('#filePortrait').addEventListener('change', e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => {
+    const S = 512, c = document.createElement('canvas'); c.width = c.height = S;
+    const m = Math.min(img.width, img.height);
+    c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, S, S);
+    cur().portrait.img = c.toDataURL('image/jpeg', 0.88); URL.revokeObjectURL(url); save(); render();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); flash('Não consegui ler essa imagem.'); };
+  img.src = url;
+});
+const baseURL = () => location.href.split('#')[0].split('?')[0].replace(/[^/]*$/, '');
+const portraitURL = s => `${baseURL()}portrait.html?id=${encodeURIComponent(s.id)}&bg=${ui.ptbg}`;
+H['pt-open'] = () => {
+  const w = window.open(portraitURL(cur()), 'oblivion-portrait', 'width=1480,height=851');
+  if (!w) flash('O navegador bloqueou a janela. Permita pop-ups para este site.');
+};
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch (e) { /* tenta o método antigo */ }
+  try {
+    const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+    document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok;
+  } catch (e) { return false; }
+}
+function showText(title, text) {
+  openModal(`<h2>${esc(title)}</h2><div class="field"><textarea readonly rows="6" id="txtOut" style="font-family:var(--mono);font-size:.8rem">${esc(text)}</textarea></div><div class="actions"><button class="btn" data-action="close-modal">Fechar</button></div>`);
+  setTimeout(() => { const t = $('#txtOut'); if (t) { t.focus(); t.select(); } }, 30);
+}
+H['pt-copy'] = async () => {
+  const s = cur();
+  const lite = { kind: s.kind, name: s.name, codename: s.codename, avatar: s.avatar, pa: s.pa, pv: s.pv, san: s.san, sanMax: s.sanMax, portrait: s.portrait };
+  const url = portraitURL(s) + '#s=' + await OBL_SHARE.encode({ sheet: lite });
+  if (await copyText(url)) flash('Link do portrait copiado'); else showText('Link do portrait', url);
+};
+
+/* --- compartilhar por link --- */
+H['share'] = el => {
+  const s = db.sheets[el.dataset.id || db.current];
+  openModal(`<h2>Compartilhar ficha</h2>
+    <p>Gera um link com os dados de <b>${esc(s.name || 'ficha sem nome')}</b>. Quem abrir o link pode adicionar uma cópia às próprias fichas. Nada vai para servidor nenhum: os dados viajam dentro do link.</p>
+    <label class="chk"><input type="checkbox" id="shImg"> Incluir imagens (deixa o link bem maior)</label>
+    <div class="field"><label for="shUrl">Link</label><textarea id="shUrl" readonly rows="4" style="font-family:var(--mono);font-size:.78rem;word-break:break-all">Gerando…</textarea><span class="hint" id="shInfo"></span></div>
+    <div class="actions"><button class="btn ghost" data-action="close-modal">Fechar</button>${navigator.share ? '<button class="btn ghost" id="shNative">Compartilhar…</button>' : ''}<button class="btn" id="shCopy">Copiar link</button></div>`);
+  let token = 0, url = '';
+  const gen = async () => {
+    const t = ++token, withImg = $('#shImg').checked;
+    const copy = JSON.parse(JSON.stringify(s)); copy.history = [];
+    if (!withImg) { copy.avatar = null; copy.portrait.img = null; }
+    const code = await OBL_SHARE.encode({ app: 'protocolo-oblivion', kind: 'sheet', version: 1, sheet: copy });
+    if (t !== token || !$('#shUrl')) return;
+    url = baseURL() + '#share=' + code;
+    $('#shUrl').value = url;
+    $('#shInfo').textContent = `${url.length.toLocaleString('pt-BR')} caracteres` + (url.length > 8000 ? ' — link longo: alguns apps podem cortá-lo. Se der problema, use “Exportar (.json)”.' : '');
+  };
+  $('#shImg').addEventListener('change', gen);
+  $('#shCopy').addEventListener('click', async () => { if (await copyText(url)) flash('Link copiado'); else { $('#shUrl').select(); flash('Selecione e copie o link manualmente.'); } });
+  const nat = $('#shNative'); if (nat) nat.addEventListener('click', () => navigator.share({ title: s.name || 'Ficha', url }).catch(() => {}));
+  gen();
+};
+async function checkShareHash() {
+  const m = /^#share=(.+)$/.exec(location.hash); if (!m) return;
+  history.replaceState(null, '', location.href.split('#')[0]);
+  try {
+    const o = await OBL_SHARE.decode(m[1]), raw = o && (o.sheet || o);
+    if (!raw || typeof raw !== 'object' || (!raw.skills && !raw.attrs)) throw new Error('formato');
+    const n = normalizeSheet(raw);
+    openModal(`<h2>Ficha compartilhada</h2><p>Adicionar <b>${esc(n.name || 'ficha sem nome')}</b> (${n.kind === 'ameaca' ? 'Ameaça' : 'Personagem'}) às suas fichas neste navegador?</p>
+      <div class="actions"><button class="btn ghost" data-action="close-modal">Cancelar</button><button class="btn" id="shAdd">Adicionar</button></div>`);
+    $('#shAdd').addEventListener('click', () => {
+      n.id = uid(); db.sheets[n.id] = n; db.order.push(n.id); db.current = n.id;
+      ui.page = 'ficha'; ui.edit = false; save(); saveUI(); closeModal(); render(); flash('Ficha adicionada');
+    });
+  } catch (e) { flash(e.message === 'sem-suporte' ? 'Este navegador não consegue abrir links compactados. Atualize o navegador.' : 'Link inválido ou incompleto.'); }
+}
+window.addEventListener('hashchange', checkShareHash);
 
 /* --- gaveta de fichas --- */
 const drawer = $('#drawer');
@@ -920,6 +1064,7 @@ function drawerHTML() {
     return `<div class="sheet-item ${id === db.current ? 'cur' : ''} ${th ? 'threat' : ''}">
       <button class="open" data-action="sheet-open" data-id="${id}"><img src="${esc(s.avatar || AVATAR)}" alt=""><span class="t"><b>${esc(s.name || (th ? 'Ameaça sem nome' : 'Sem nome'))}</b><small>${th ? 'Ameaça Nº ' + pad4(s.num) + (s.category ? ' · ' + esc(s.category) : '') : (d ? d.name : 'Sem descrição') + (s.occupation ? ' · ' + esc(s.occupation) : '')}</small></span></button>
       <span class="acts">
+        <button data-action="share" data-id="${id}" aria-label="Compartilhar por link">${I.share}</button>
         <button data-action="sheet-dup" data-id="${id}" aria-label="Duplicar">${I.copy}</button>
         <button data-action="sheet-export" data-id="${id}" aria-label="Exportar">${I.download}</button>
         <button data-action="sheet-del" data-id="${id}" aria-label="Excluir">${I.trash}</button>
@@ -1011,13 +1156,17 @@ document.addEventListener('click', e => {
   const fn = H[el.dataset.action];
   if (fn) fn(el, e);
 });
-document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.input === 'attr') { const v = e.target.value === '' ? 0 : int(e.target.value, 0, 0, 30); cur().attrs[e.target.dataset.k] = v; save(); render(); } });
+document.addEventListener('change', e => {
+  const t = e.target, k = t.dataset && t.dataset.input;
+  if (k === 'ptc') { cur().portrait[t.dataset.k] = t.checked; save(); refreshPortrait(); return; }
+  if (k === 'ptbg') { ui.ptbg = t.value; saveUI(); return; }
+  if (e.target.dataset && e.target.dataset.input === 'attr') { const v = e.target.value === '' ? 0 : int(e.target.value, 0, 0, 30); cur().attrs[e.target.dataset.k] = v; save(); render(); } });
 document.addEventListener('keydown', e => {
   const t = e.target, typing = t && t.matches && t.matches('input,textarea,select,[contenteditable]');
   if (!typing && !modalRoot.firstChild && !e.ctrlKey && !e.metaKey && !e.altKey) {
-    const pages = cur().kind === 'ameaca' ? ['ficha', 'pericias', 'itens', 'registros'] : ['ficha', 'pericias', 'itens'];
+    const pages = pagesFor(cur()).map(p => p[0]);
     const k = e.key.toLowerCase();
-    if (/^[1-4]$/.test(k) && pages[+k - 1]) { ui.page = pages[+k - 1]; saveUI(); render(); }
+    if (/^[1-5]$/.test(k) && pages[+k - 1]) { ui.page = pages[+k - 1]; saveUI(); render(); }
     else if (k === 'e') H['toggle-edit']();
     else if (k === 'd') H['dice']();
     else if (k === 'h') H['history']();
@@ -1037,6 +1186,12 @@ document.addEventListener('input', e => {
     if (f === 'name') { const t = $('#dTitle'); if (t) t.textContent = s.name || 'Nome da ameaça'; document.title = `${s.name || 'Ameaça'} — Protocolo: Oblivion`; }
     if (el.tagName === 'TEXTAREA') autosize(el);
   }
+  else if (k === 'ptf') {
+    const f = el.dataset.k;
+    if (f === 'pvRef') s.portrait.pvRef = el.value === '' ? 17 : int(el.value, 17, 0, 999999);
+    else s.portrait[f] = el.value.slice(0, f === 'first' ? 40 : 60);
+    refreshPortrait();
+  }
   else if (k === 'rec' && s.rec) { if (REC_KEYS.includes(el.dataset.k)) s.rec[el.dataset.k] = el.value.slice(0, 5000); autosize(el); }
   else if (k === 'num') { const n = Math.trunc(Number(el.value)); if (Number.isFinite(n) && n >= 1 && n <= 9999) s.num = n; }
   else if (k === 'occupation') s.occupation = el.value.slice(0, 60);
@@ -1053,6 +1208,7 @@ $('#btnDice').innerHTML = I.d12;
 $('#btnGear').innerHTML = I.gear;
 $('#btnClock').innerHTML = I.clock;
 render();
+checkShareHash();
 
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
