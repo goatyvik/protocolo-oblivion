@@ -15,6 +15,7 @@ Site estático (HTML + CSS + JS puro, sem build). As fichas ficam salvas no `loc
 - **Atributos**: digite o resultado do d12 direto no quadrado (modo de edição).
 - **Perícias**: toque na linha para rolar (dado de treino + atributo + bônus). No modo de edição, toque no dado para trocar o treino (d4/d8/d10/d12).
 - **Ícone de dado** (topo): rolador livre · **relógio**: histórico · **engrenagem**: backup/importar/regras.
+- **PC (tela ≥ 900px)**: menu lateral com rótulos, layouts em colunas, tooltips e atalhos de teclado (1–4 seções · E edição · D dados · H histórico · M fichas). No celular a interface é a mesma de sempre.
 - Instalável como app (PWA) e funciona offline após o primeiro acesso.
 
 ## Ajustar regras
