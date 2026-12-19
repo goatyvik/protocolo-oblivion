@@ -309,10 +309,11 @@ function render() {
     : [['ficha', I.person, 'Ficha'], ['pericias', I.dice, 'Perícias'], ['itens', I.hand, 'Habilidades e equipamentos']];
   if (!pages.some(p => p[0] === ui.page)) ui.page = 'ficha';
   $('#bottomnav').innerHTML = pages.map(([id, ic, label]) =>
-    `<button data-action="goto" data-page="${id}" aria-label="${label}" class="${ui.page === id ? 'on' : ''}" aria-current="${ui.page === id ? 'page' : 'false'}">${ic}</button>`).join('');
+    `<button data-action="goto" data-page="${id}" aria-label="${label}" class="${ui.page === id ? 'on' : ''}" aria-current="${ui.page === id ? 'page' : 'false'}">${ic}<span class="nl">${label}</span></button>`).join('');
   const y = window.scrollY;
   view.innerHTML = ui.page === 'ficha' ? (threat ? renderThreat(s) : renderFicha(s)) : ui.page === 'pericias' ? renderSkills(s) : ui.page === 'registros' ? renderRecords(s) : renderItems(s);
   autosizeAll();
+  $$('button[aria-label]').forEach(b => { if (!b.title) b.title = b.getAttribute('aria-label'); });
   window.scrollTo(0, lastPage === ui.page ? y : 0);
   lastPage = ui.page;
   document.title = `${s.name || (threat ? 'Ameaça Nº ' + pad4(s.num) : 'Ficha')} — Protocolo: Oblivion`;
@@ -347,6 +348,7 @@ function renderFicha(s) {
   const attrs = attrsHTML(s);
   const vital = (k, label, icon, max) => vitalHTML(s, k, label, icon, max);
   return `
+  <div class="g-profile">
   <section class="card profile">
     <button class="avatar" data-action="avatar" aria-label="Alterar imagem do personagem"><img src="${esc(s.avatar || AVATAR)}" alt=""><span class="cam">${I.cam}</span></button>
     <div class="pinfo">
@@ -367,15 +369,19 @@ function renderFicha(s) {
         </div>
       </div>
     </div>
-  </section>
+  </section></div>
 
+  <div class="g-attrs">
   <div class="section-title"><div class="banner"><h2>Atributos</h2></div></div>
   <div class="hr-red"></div>
   <div class="attrs">${attrs}</div>
   <div class="hr-red" style="margin-top:18px"></div>
+  </div>
 
+  <div class="g-vitals">
   ${vital('pv', 'PV', I.heart, null)}
-  ${vital('san', 'SAN', I.brain, 'sanMax')}`;
+  ${vital('san', 'SAN', I.brain, 'sanMax')}
+  </div>`;
 }
 
 function autosize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight + 2, 700) + 'px'; }
@@ -393,6 +399,7 @@ function renderThreat(s) {
     <p class="d-sub">Identificação ou codinome atribuído pela corporação.</p>
   </header>
 
+  <div class="t-grid"><div class="t-left">
   ${secHead('01', 'Identificação')}
   <section class="card dcard">
     <div class="id-top">
@@ -404,11 +411,13 @@ function renderThreat(s) {
     ${ta('Comportamento conhecido', 'behavior', s.behavior)}
   </section>
 
+  </div><div class="t-right">
   ${secHead('02', 'Atributos')}
   <div class="attrs">${attrsHTML(s)}</div>
 
   ${secHead('03', 'Barra de vida')}
-  ${vitalHTML(s, 'pv', 'PV', I.heart, null)}`;
+  ${vitalHTML(s, 'pv', 'PV', I.heart, null)}
+  </div></div>`;
 }
 function renderRecords(s) {
   const r = s.rec;
@@ -895,6 +904,7 @@ H['reference'] = () => {
     <h3>Teste de perícia</h3><dd>Rolagem do dado de treino + valor do atributo correspondente (+ bônus, se houver). Treino: d4 destreinado · d8 treinado · d10 veterano · d12 mestre.</dd>
     <h3>Descrições</h3><dl>${Object.values(DESCS).map(d => `<dt>${d.name}</dt><dd>${esc(d.text)}${d.ability ? ` <i>(${esc(d.ability.name)})</i>` : ''}</dd>`).join('')}</dl>
     <h3>Perícias</h3><dl>${SKILLS.map(k => `<dt>${k.name} <small>(${ATTR_NAME[k.attr]})</small></dt><dd>${esc(k.desc)}</dd>`).join('')}</dl>
+    <h3>Atalhos de teclado (PC)</h3><dd>1–4 trocam de seção · E modo de edição · D rolar dados · H histórico · M minhas fichas · Esc fecha janelas.</dd>
     <h3>Limites</h3><dd>${LIMITS.abilities} habilidades (as de Descrição não contam) · ${LIMITS.weapons} armas · ${LIMITS.items} itens no inventário.</dd>
     <div class="actions"><button class="btn ghost" data-action="close-modal">Fechar</button></div></div>`);
 };
@@ -1003,6 +1013,16 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('change', e => { if (e.target.dataset && e.target.dataset.input === 'attr') { const v = e.target.value === '' ? 0 : int(e.target.value, 0, 0, 30); cur().attrs[e.target.dataset.k] = v; save(); render(); } });
 document.addEventListener('keydown', e => {
+  const t = e.target, typing = t && t.matches && t.matches('input,textarea,select,[contenteditable]');
+  if (!typing && !modalRoot.firstChild && !e.ctrlKey && !e.metaKey && !e.altKey) {
+    const pages = cur().kind === 'ameaca' ? ['ficha', 'pericias', 'itens', 'registros'] : ['ficha', 'pericias', 'itens'];
+    const k = e.key.toLowerCase();
+    if (/^[1-4]$/.test(k) && pages[+k - 1]) { ui.page = pages[+k - 1]; saveUI(); render(); }
+    else if (k === 'e') H['toggle-edit']();
+    else if (k === 'd') H['dice']();
+    else if (k === 'h') H['history']();
+    else if (k === 'm') H['open-drawer']();
+  }
   if (e.key === 'Escape') { if (modalRoot.firstChild) closeModal(); else if (drawerOpen()) H['close-drawer'](); }
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.skill')) { e.preventDefault(); rollSkill(e.target.dataset.id); }
 });
