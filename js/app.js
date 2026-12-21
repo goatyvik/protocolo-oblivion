@@ -237,6 +237,10 @@ function normalizeSheet(r) {
     REC_KEYS.forEach(k => s.rec[k] = str(r.rec && r.rec[k], '', 5000));
   }
   s.avatar = typeof r.avatar === 'string' && /^data:image\/(png|jpe?g|webp|gif|svg\+xml)/.test(r.avatar) ? r.avatar : null;
+  if (kind === 'jogador' && r.ficha && typeof r.ficha === 'object') {
+    s.ficha = { done: !!r.ficha.done };
+    ['idade', 'nascimento', 'origem', 'aparencia', 'historia'].forEach(k => s.ficha[k] = str(r.ficha[k], '', 400));
+  }
   s.pa = int(r.pa, s.pa, 0, 999);
   ATTRS.forEach(a => s.attrs[a.id] = int(r.attrs && r.attrs[a.id], START.attr, 0, 30));
   const pr = r.portrait && typeof r.portrait === 'object' ? r.portrait : {};
@@ -1202,6 +1206,10 @@ document.addEventListener('input', e => {
 /* =====================================================================
    INÍCIO
    ===================================================================== */
+H['questionario'] = () => window.OBL_Q.open();
+window.OBL_APP = { DESCS, ATTRS, SKILLS, cur, flash,
+  update(id, fn) { const s = db.sheets[id]; if (!s) return; fn(s); syncFixed(s); save(); render(); } };
+
 $('#btnMenu').innerHTML = I.menu;
 $('#icoSwap').innerHTML = I.swap;
 $('#btnDice').innerHTML = I.d12;
