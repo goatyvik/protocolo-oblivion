@@ -1,6 +1,6 @@
 // Service worker: deixa a ficha funcionar offline (rede primeiro, cache como reserva).
-const CACHE = 'oblivion-v4';
-const ASSETS = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/share.js', 'js/portrait.js', 'portrait.html', 'manifest.webmanifest',
+const CACHE = 'oblivion-v5';
+const ASSETS = ['./', 'index.html', 'css/style.css', 'js/app.js', 'js/share.js', 'js/portrait.js', 'portrait.html', 'js/questionario.js', 'css/questionario.css', 'img/rg.jpg', 'img/textura_pc.jpg', 'img/textura_mobile.jpeg', 'manifest.webmanifest',
   'icons/avatar.png', 'icons/icon-192.png', 'icons/icon-512.png',
   'fonts/optima.ttf', 'fonts/optima-bold.ttf', 'fonts/optima-unicode.ttf', 'fonts/special-elite.ttf'];
 
